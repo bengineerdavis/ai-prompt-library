@@ -1,0 +1,50 @@
+skills/naming/CHANGELOG.md
+  s_6b84435db451de::t_1e7c2bfd274d78 1-11
+skills/naming/references/lexicon.md
+  s_6b84435db451de::t_72662132f93faa 1-46
+skills/naming/evals/cases/resolve-collisions-before-conceding-or-excluding.yaml
+  s_6b84435db451de::t_7163ce216c658b 1-10
+skills/naming/spec.md
+  s_6b84435db451de::t_266f04fd5b4e3b 1-135
+skills/naming/evals/cases/check-availability-mechanically.yaml
+  s_6b84435db451de::t_168fd9f05af854 1-10
+skills/naming/evals/cases/converge-and-record-the-decision.yaml
+  s_6b84435db451de::t_e65f9c5542615c 1-10
+skills/naming/README.md
+  s_6b84435db451de::t_8c9008ba88a92e 1-28
+skills/naming/scripts/check-name
+  s_6b84435db451de::t_04700486ee27be 85-86
+  s_6b84435db451de::t_93d4e9cccbf2db 133
+  s_6b84435db451de::t_709d793b7dbdfe 128-132,134-143,145-147
+  s_6b84435db451de::t_e9c0327b5d64ce 1-84,87-127,144,148-230
+CHANGELOG.md
+  s_6b84435db451de::t_48b8cd36c9c44f 8-17
+skills/naming/references/watchlist.md
+  s_6b84435db451de::t_d710b1abf8ef06 1-30
+skills/naming/SKILL.md
+  s_6b84435db451de::t_42ecf323889016 1-102
+skills/naming/evals/cases/clarify-the-target-before-searching.yaml
+  s_6b84435db451de::t_f652e12465d1a3 1-10
+skills/naming/evals/cases/establish-the-gating-namespaces-from-language-and-distribution.yaml
+  s_6b84435db451de::t_4573b42f0bdb4e 1-10
+.codespellignore
+  s_6b84435db451de::t_5d7363aac5caec 26-28
+skills/naming/references/namespaces.md
+  s_6b84435db451de::t_ac48e5fcd9aa8f 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "692fb77f14c35def5d1d4e33bc54de2b223b3e06",
+  "prompts": {},
+  "sessions": {
+    "s_6b84435db451de": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f28f59f75ffeYKB7iInOnBwVbo",
+        "model": "~deepseek/deepseek-pro-latest"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

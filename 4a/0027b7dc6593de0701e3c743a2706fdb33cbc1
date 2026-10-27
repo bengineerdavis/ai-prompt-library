@@ -1,0 +1,29 @@
+skills/backlog-task/SKILL.md
+  s_89c97ebfd4f43c::t_e84cb3cd641ebd 1-78
+skills/backlog-task/spec.md
+  s_f13951436959a2::t_b9bf4f45318d68 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a0027b7dc6593de0701e3c743a2706fdb33cbc1",
+  "prompts": {},
+  "sessions": {
+    "s_89c97ebfd4f43c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86a7c40fffelq72Uu9VLL5pJY",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_f13951436959a2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86812484ffeRl28DsZkav36ER",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

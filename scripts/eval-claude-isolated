@@ -1,0 +1,12 @@
+#!/bin/sh
+# Skillet already selects the disposable workspace as the working directory.
+# Consume its explicit placeholder before forwarding the prompt.
+workspace=$1
+shift
+exec claude \
+  --setting-sources project \
+  --strict-mcp-config \
+  --mcp-config '{"mcpServers":{}}' \
+  --effort low \
+  --dangerously-skip-permissions \
+  -p "$*"

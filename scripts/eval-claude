@@ -15,19 +15,22 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
+import tempfile
 
 TIMEOUT_SECONDS = 25
+ISOLATED_CLAUDE = Path(__file__).with_name("eval-claude-isolated")
 
 
 def run(command: list[str], *, timeout: int = TIMEOUT_SECONDS) -> subprocess.CompletedProcess[str]:
     return subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
 
 
-def load_localrc(*, use_oauth: bool) -> None:
+def load_localrc(*, keyless_oauth: bool) -> None:
     path = Path.home() / ".localrc"
-    if not path.is_file() or use_oauth:
+    if not path.is_file() or keyless_oauth:
         return
     if os.environ.get("ANTHROPIC_API_KEY", "").startswith("op://"):
         return  # An explicit 1Password reference wins over a literal local key.
@@ -59,7 +62,7 @@ def resolve_onepassword() -> None:
     os.environ["ANTHROPIC_API_KEY"] = result.stdout.strip()
 
 
-def preflight() -> None:
+def preflight(*, project_settings: bool = False) -> None:
     status = run(["claude", "auth", "status", "--json"])
     try:
         source = json.loads(status.stdout).get("apiKeySource")
@@ -67,9 +70,18 @@ def preflight() -> None:
         source = None  # No valid auth configured; preflight below reports the fix.
 
     try:
-        result = run(
-            ["claude", "-p", "Reply with exactly OK.", "--max-turns", "1", "--output-format", "text"],
-        )
+        command = ["claude", "-p", "Reply with exactly OK.", "--max-turns", "1", "--output-format", "text"]
+        if project_settings:
+            command.extend(
+                [
+                    "--setting-sources",
+                    "project",
+                    "--strict-mcp-config",
+                    "--mcp-config",
+                    '{"mcpServers":{}}',
+                ]
+            )
+        result = run(command)
     except subprocess.TimeoutExpired:
         result = None
 
@@ -77,7 +89,11 @@ def preflight() -> None:
         print(f"Claude credential preflight passed (source: {source or 'OAuth/keychain'}).")
         return
 
-    if source == "ANTHROPIC_API_KEY":
+    detail = "" if result is None else (result.stderr or result.stdout).strip()
+    lowered = detail.lower()
+    if source == "ANTHROPIC_API_KEY" and any(
+        marker in lowered for marker in ("401", "invalid x-api-key", "invalid api key")
+    ):
         message = (
             "Claude is using ANTHROPIC_API_KEY from ~/.localrc or the environment,\n"
             "and that key was rejected or timed out. Your OAuth login cannot override it.\n"
@@ -85,38 +101,107 @@ def preflight() -> None:
             "  1. Replace the literal ANTHROPIC_API_KEY value in ~/.localrc.\n"
             "  2. Set ANTHROPIC_API_KEY=op://Vault/Item/field in ~/.localrc, run op signin,\n"
             "     and let this wrapper resolve it in memory.\n"
-            "  3. Remove/unset ANTHROPIC_API_KEY and run: claude auth login\n"
-            "     Then verify OAuth explicitly: env -u ANTHROPIC_API_KEY claude auth status\n"
+            "  3. Run keyless OAuth explicitly: scripts/eval-claude --keyless-oauth --check\n"
+            "     If it fails, run: claude auth login\n"
+            "     Then verify: env -u ANTHROPIC_API_KEY claude auth status\n"
         )
-    else:
+    elif "input_schema" in lowered and ("tools." in lowered or "tool" in lowered):
         message = (
-            "Claude OAuth could not be refreshed. Run this interactively:\n"
+            "Claude rejected the request's tool schema. This is not an OAuth expiry.\n"
+            "Inspect the configured provider or proxy, or retry with project-only settings:\n"
+            "  scripts/eval-claude --keyless-oauth --project-settings --check\n"
+            "Raw provider diagnostics were not printed."
+        )
+    elif result is None:
+        message = (
+            "Claude timed out during preflight. Authentication expiry is not established.\n"
+            "Check connectivity or retry with isolated settings:\n"
+            "  scripts/eval-claude --keyless-oauth --project-settings --check\n"
+            "Raw provider diagnostics were not printed."
+        )
+    elif any(
+        marker in lowered
+        for marker in (
+            "oauth session expired",
+            "oauth session could not be refreshed",
+            "oauth session is expired",
+            "oauth session has expired",
+            "login expired",
+            "profile login expired",
+            "failed to authenticate",
+            "not logged in",
+            "unauthorized",
+            "authentication_error",
+        )
+    ):
+        message = (
+            "Claude authentication failed or its saved OAuth login expired.\n"
+            "Run this interactively:\n"
             "  claude auth login\n"
             "Then verify: claude auth status\n"
         )
-    detail = ""
-    if result is not None:
-        detail = (result.stderr or result.stdout).strip()
-    sys.stderr.write(message + (f"\nClaude said: {detail}\n" if detail else ""))
+    else:
+        message = (
+            "Claude preflight failed with a non-authentication error.\n"
+            "Check the configured provider or proxy, or retry with isolated settings:\n"
+            "  scripts/eval-claude --keyless-oauth --project-settings --check\n"
+            "Raw provider diagnostics were not printed."
+        )
+    sys.stderr.write(message)
     raise SystemExit(1)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="only run the credential preflight")
-    parser.add_argument("--oauth", action="store_true", help="ignore ~/.localrc key; force OAuth login")
+    parser.add_argument(
+        "--keyless-oauth",
+        "--oauth",
+        dest="keyless_oauth",
+        action="store_true",
+        help="ignore ~/.localrc and unset API-key/bearer credentials for saved-login OAuth",
+    )
+    parser.add_argument(
+        "--project-settings",
+        action="store_true",
+        help="for preflight and eval, use project settings and an empty MCP config, excluding user settings",
+    )
     parser.add_argument("--skill", default="skills/structure-authoring")
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    load_localrc(use_oauth=args.oauth)
-    if args.oauth:
+    eval_arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
+    load_localrc(keyless_oauth=args.keyless_oauth)
+    if args.keyless_oauth:
         os.environ.pop("ANTHROPIC_API_KEY", None)
+        os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
     resolve_onepassword()
-    preflight()
+    preflight(project_settings=args.project_settings)
     if args.check:
         return 0
-    command = ["npx", "-y", "@sentry/skillet@latest", "eval", args.skill, "--harness", "claude", *args.arguments]
-    return subprocess.run(command, env=os.environ).returncode
+    command = ["npx", "-y", "@sentry/skillet@latest", "eval"]
+    if not args.project_settings:
+        command.extend([args.skill, "--harness", "claude", *eval_arguments])
+        return subprocess.run(command, env=os.environ).returncode
+
+    # Skillet discovers .skillet.yaml from the skill root. Supply it from an
+    # ancestor of a temporary copy so no project/user config is shadowed or changed.
+    with tempfile.TemporaryDirectory(prefix="eval-claude-project-settings-") as temporary:
+        root = Path(temporary)
+        skill_name = Path(args.skill).resolve().name
+        shutil.copytree(
+            args.skill,
+            root / "skills" / skill_name,
+            ignore=shutil.ignore_patterns(".skillet.yaml"),
+        )
+        (root / ".skillet.yaml").write_text(
+            "harness:\n"
+            "  name: claude-project-settings\n"
+            "  command: >-\n"
+            f"    {shlex.quote(str(ISOLATED_CLAUDE))} {{workspace}} {{prompt}}\n"
+            "  skill_dir: '{workspace}/.claude/skills/" + skill_name + "'\n"
+        )
+        command.extend([str(root / "skills" / skill_name), *eval_arguments])
+        return subprocess.run(command, env=os.environ).returncode
 
 
 if __name__ == "__main__":

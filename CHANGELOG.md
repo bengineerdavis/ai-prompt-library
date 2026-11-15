@@ -5,14 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ______________________________________________________________________
 
-## 2026-11-10 — Task store added
+## 2026-11-12 — Focused structure consultation and reliable Claude eval diagnostics
 
-### Added
+### Fixed
 
-- A `backlog/` task store (backlog-py, prefix `APL`) for this repository, so
-  cross-repo work can declare blocking edges and reference the dotfiles `DOT`
-  store by id. Full migration of the queue is deferred until the project
-  templates are stamped down.
+- `structure-authoring` asks one decision-changing question and waits before
+  enforcing genuinely ambiguous artifact ownership, disposition, or exceptions.
+  It continues enforcing declared non-destructive contracts without inventing
+  exemptions or treating ordinary existing violations as a new ambiguity.
+- `scripts/eval-claude` distinguishes tool-schema, credential, timeout, and other
+  preflight failures without printing provider diagnostics. Its opt-in isolated
+  path uses saved-login OAuth and temporary Skillet configuration for both the
+  preflight and eval without changing user or project settings.
 
 ______________________________________________________________________
 

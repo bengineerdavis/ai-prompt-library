@@ -28,19 +28,21 @@ hang.
 1. If `ANTHROPIC_API_KEY` starts with `op://`, it is resolved through 1Password
    CLI (`op read`) in memory. Enable app integration and run `op signin` first.
 1. Otherwise `~/.localrc` is sourced and its `ANTHROPIC_API_KEY` is used.
-1. `--keyless-oauth` skips `~/.localrc` and unsets `ANTHROPIC_API_KEY` and
-   `ANTHROPIC_AUTH_TOKEN` for the wrapper and its child processes, allowing the
-   saved-login OAuth credential to be used. `--oauth` is its compatibility alias.
+1. `--keyless-oauth` unsets `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and
+   `CLAUDE_CODE_OAUTH_TOKEN` after loading `~/.localrc`. This prevents that file
+   from reintroducing a credential for the wrapper or its child processes. The
+   saved-login OAuth credential can then be used. `--oauth` is its compatibility alias.
    In non-interactive mode, an environment API key takes precedence over keychain
-   OAuth; keyless here means no API-key or bearer-token environment credential.
+   OAuth; keyless here means no subscription-overriding environment credential.
 
 ### Refresh paths
 
 - Replace the literal key in `~/.localrc`, **or**
 - Set `ANTHROPIC_API_KEY=op://Vault/Item/field` in `~/.localrc` and run
   `op signin`, **or**
-- Remove/unset the key and run `claude auth login`, then verify with
-  `env -u ANTHROPIC_API_KEY claude auth status`.
+- Run `scripts/eval-claude --keyless-oauth --check` to remove the environment
+  credentials for this invocation. If saved-login OAuth also fails, run
+  `claude auth login` and verify with `claude auth status`.
 
 `~/.localrc` should be mode `600` (`chmod 600 ~/.localrc`).
 

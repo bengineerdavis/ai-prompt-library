@@ -28,13 +28,14 @@ def run(command: list[str], *, timeout: int = TIMEOUT_SECONDS) -> subprocess.Com
     return subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
 
 
-def load_localrc(*, keyless_oauth: bool) -> None:
+def load_localrc() -> None:
     path = Path.home() / ".localrc"
-    if not path.is_file() or keyless_oauth:
+    if not path.is_file():
         return
     if os.environ.get("ANTHROPIC_API_KEY", "").startswith("op://"):
         return  # An explicit 1Password reference wins over a literal local key.
-    # Source only the assignments, as .zshrc does. Never print the file.
+    # Load the environment assignments without printing the file. The wrapper's
+    # explicit keyless-OAuth cleanup runs afterward.
     command = f"set -a; source {shlex.quote(str(path))}; env -0"
     result = run(["/bin/zsh", "-f", "-c", command])
     if result.returncode:
@@ -96,14 +97,14 @@ def preflight(*, project_settings: bool = False) -> None:
     ):
         message = (
             "Claude is using ANTHROPIC_API_KEY from ~/.localrc or the environment,\n"
-            "and that key was rejected or timed out. Your OAuth login cannot override it.\n"
+            "and that key was rejected. Your OAuth login cannot override it.\n"
             "Refresh it with ONE of these, then retry:\n"
             "  1. Replace the literal ANTHROPIC_API_KEY value in ~/.localrc.\n"
             "  2. Set ANTHROPIC_API_KEY=op://Vault/Item/field in ~/.localrc, run op signin,\n"
             "     and let this wrapper resolve it in memory.\n"
             "  3. Run keyless OAuth explicitly: scripts/eval-claude --keyless-oauth --check\n"
             "     If it fails, run: claude auth login\n"
-            "     Then verify: env -u ANTHROPIC_API_KEY claude auth status\n"
+            "     Then verify: claude auth status\n"
         )
     elif os.environ.get("ANTHROPIC_AUTH_TOKEN") and any(
         marker in lowered for marker in ("invalid bearer token", "bearer token was rejected")
@@ -168,7 +169,7 @@ def main() -> int:
         "--oauth",
         dest="keyless_oauth",
         action="store_true",
-        help="ignore ~/.localrc and unset API-key/bearer credentials for saved-login OAuth",
+        help="unset subscription-overriding credentials after loading ~/.localrc",
     )
     parser.add_argument(
         "--project-settings",
@@ -179,10 +180,12 @@ def main() -> int:
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     eval_arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
-    load_localrc(keyless_oauth=args.keyless_oauth)
+    load_localrc()
     if args.keyless_oauth:
-        os.environ.pop("ANTHROPIC_API_KEY", None)
-        os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
+        # ~/.localrc can restore credentials as well as the parent environment.
+        # Remove every supported subscription-overriding credential afterward.
+        for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"):
+            os.environ.pop(name, None)
     resolve_onepassword()
     preflight(project_settings=args.project_settings)
     if args.check:

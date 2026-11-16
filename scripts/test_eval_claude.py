@@ -28,6 +28,7 @@ if log:
                 "args": sys.argv[1:],
                 "api_key": os.environ.get("ANTHROPIC_API_KEY"),
                 "auth_token": os.environ.get("ANTHROPIC_AUTH_TOKEN"),
+                "oauth_token": os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"),
             })
             + "\n"
         )
@@ -124,7 +125,7 @@ class PreflightTest(unittest.TestCase):
         self.assertNotIn(PRIVATE_ENDPOINT, output)
         self.assertNotIn("synthetic-test-credential", output)
 
-    def claude_calls(self, scenario: str, *arguments: str) -> list[dict]:
+    def claude_calls(self, scenario: str, *arguments: str, localrc_credentials: bool = False) -> list[dict]:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
             bin_dir = home / "bin"
@@ -133,14 +134,21 @@ class PreflightTest(unittest.TestCase):
             claude.write_text(f"#!{sys.executable}\n" + FAKE_CLAUDE)
             claude.chmod(0o755)
             log = home / "claude.json"
+            if localrc_credentials:
+                (home / ".localrc").write_text(
+                    "export ANTHROPIC_API_KEY='synthetic-local-key'\n"
+                    "export ANTHROPIC_AUTH_TOKEN='synthetic-local-bearer'\n"
+                    "export CLAUDE_CODE_OAUTH_TOKEN='synthetic-local-oauth'\n"
+                )
             environment = os.environ.copy()
             environment.update(
                 HOME=str(home),
                 PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin"),
+                ANTHROPIC_API_KEY="",
+                ANTHROPIC_AUTH_TOKEN="",
+                CLAUDE_CODE_OAUTH_TOKEN="",
                 FAKE_CLAUDE_SCENARIO=scenario,
                 FAKE_CLAUDE_LOG=str(log),
-                ANTHROPIC_API_KEY="synthetic-test-credential",
-                ANTHROPIC_AUTH_TOKEN="synthetic-test-bearer",
             )
             result = subprocess.run(
                 [str(WRAPPER), *arguments],
@@ -160,6 +168,20 @@ class PreflightTest(unittest.TestCase):
                 calls = self.claude_calls("success", flag, "--check")
                 self.assertTrue(all(call["api_key"] is None for call in calls))
                 self.assertTrue(all(call["auth_token"] is None for call in calls))
+
+    def test_keyless_oauth_does_not_reintroduce_credentials_from_localrc(self) -> None:
+        for flag in ("--keyless-oauth", "--oauth"):
+            with self.subTest(flag=flag):
+                calls = self.claude_calls(
+                    "success",
+                    flag,
+                    "--check",
+                    localrc_credentials=True,
+                )
+                for call in calls:
+                    self.assertIsNone(call["api_key"])
+                    self.assertIsNone(call["auth_token"])
+                    self.assertIsNone(call["oauth_token"])
 
     def test_isolated_retry_reaches_preflight(self) -> None:
         calls = self.claude_calls("success", "--keyless-oauth", "--project-settings", "--check")

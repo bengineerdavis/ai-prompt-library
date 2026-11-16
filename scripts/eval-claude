@@ -20,7 +20,7 @@ import subprocess
 import sys
 import tempfile
 
-TIMEOUT_SECONDS = 25
+TIMEOUT_SECONDS = float(os.environ.get("EVAL_CLAUDE_TIMEOUT_SECONDS", "25"))
 ISOLATED_CLAUDE = Path(__file__).with_name("eval-claude-isolated")
 
 
@@ -104,6 +104,15 @@ def preflight(*, project_settings: bool = False) -> None:
             "  3. Run keyless OAuth explicitly: scripts/eval-claude --keyless-oauth --check\n"
             "     If it fails, run: claude auth login\n"
             "     Then verify: env -u ANTHROPIC_API_KEY claude auth status\n"
+        )
+    elif os.environ.get("ANTHROPIC_AUTH_TOKEN") and any(
+        marker in lowered for marker in ("invalid bearer token", "bearer token was rejected")
+    ):
+        message = (
+            "Claude is using ANTHROPIC_AUTH_TOKEN from the environment, and that token was rejected.\n"
+            "Replace the token, or remove it and run keyless OAuth explicitly:\n"
+            "  scripts/eval-claude --keyless-oauth --check\n"
+            "Do not print the token or its provider response."
         )
     elif "input_schema" in lowered and ("tools." in lowered or "tool" in lowered):
         message = (

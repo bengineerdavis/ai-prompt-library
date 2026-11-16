@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,7 @@ import json
 import os
 import sys
 from pathlib import Path
+import time
 
 log = os.environ.get("FAKE_CLAUDE_LOG")
 if log:
@@ -46,6 +48,13 @@ elif scenario == "expired":
 elif scenario == "invalid-key":
     print("Invalid API key", file=sys.stderr)
     raise SystemExit(1)
+elif scenario == "invalid-bearer":
+    print("Failed to authenticate. API Error: 401 Invalid bearer token", file=sys.stderr)
+    print("Credential: " + os.environ["FAKE_SECRET"], file=sys.stderr)
+    raise SystemExit(1)
+elif scenario == "timeout":
+    print("Provider output: " + os.environ["FAKE_SECRET"], file=sys.stderr)
+    time.sleep(30)
 elif scenario == "configuration":
     print("Unsupported provider configuration", file=sys.stderr)
     print("Credential: " + os.environ["FAKE_SECRET"], file=sys.stderr)
@@ -65,6 +74,8 @@ class PreflightTest(unittest.TestCase):
         *arguments: str,
         source: str | None = None,
         api_key: str | None = None,
+        environment_overrides: dict[str, str] | None = None,
+        auth_token: str | None = None,
     ) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
@@ -88,6 +99,11 @@ class PreflightTest(unittest.TestCase):
                 environment["ANTHROPIC_API_KEY"] = api_key
             else:
                 environment.pop("ANTHROPIC_API_KEY", None)
+            if auth_token:
+                environment["ANTHROPIC_AUTH_TOKEN"] = auth_token
+            else:
+                environment.pop("ANTHROPIC_AUTH_TOKEN", None)
+            environment.update(environment_overrides or {})
             return subprocess.run(
                 [str(WRAPPER), *arguments],
                 capture_output=True,
@@ -265,6 +281,23 @@ raise SystemExit(0)
         self.assertNotIn("tool schema", output)
         self.assertNotIn("synthetic-test-credential", output)
 
+    def test_timeout_is_not_reported_as_oauth_expiry(self) -> None:
+        started = time.monotonic()
+        result = self.run_wrapper(
+            "timeout",
+            "--keyless-oauth",
+            "--check",
+            environment_overrides={"EVAL_CLAUDE_TIMEOUT_SECONDS": "1"},
+        )
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("timed out", output)
+        self.assertIn("Authentication expiry is not established", output)
+        self.assertIn("--project-settings", output)
+        self.assertNotIn("claude auth login", output)
+        self.assertNotIn("synthetic-test-credential", output)
+        self.assertLess(time.monotonic() - started, 10)
+
     def test_non_authentication_failure_is_not_mislabeled_as_oauth(self) -> None:
         result = self.run_wrapper("configuration", "--keyless-oauth", "--check")
         output = result.stdout + result.stderr
@@ -283,6 +316,19 @@ raise SystemExit(0)
         self.assertIn("non-authentication", output)
         self.assertNotIn("timed out", output)
         self.assertNotIn("OAuth could not", output)
+        self.assertNotIn("synthetic-test-credential", output)
+
+    def test_rejected_bearer_token_does_not_recommend_oauth_login(self) -> None:
+        result = self.run_wrapper(
+            "invalid-bearer",
+            "--check",
+            auth_token="synthetic-test-bearer",
+        )
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ANTHROPIC_AUTH_TOKEN", output)
+        self.assertIn("keyless OAuth", output)
+        self.assertNotIn("claude auth login", output)
         self.assertNotIn("synthetic-test-credential", output)
 
     def test_expired_oauth_retains_login_remedy(self) -> None:

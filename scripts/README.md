@@ -34,6 +34,10 @@ hang.
    saved-login OAuth credential can then be used. `--oauth` is its compatibility alias.
    In non-interactive mode, an environment API key takes precedence over keychain
    OAuth; keyless here means no subscription-overriding environment credential.
+   Other exports, including `ANTHROPIC_BASE_URL`, deliberately remain unchanged.
+   Keyless OAuth selects credentials; it does not provide a clean environment or
+   change the configured endpoint. Use `--project-settings` as well when user
+   settings cause endpoint or proxy interference.
 
 ### Refresh paths
 
@@ -59,6 +63,8 @@ project settings, exclude user settings, and load no MCP servers. For evals, the
 wrapper creates a temporary copy of the selected skill and a temporary Skillet
 custom-harness configuration, then removes them. Existing root or skill configs
 are not changed. The isolation does not modify the configured endpoint or login.
+It excludes Claude's user settings; it does not clear non-credential variables
+inherited from the parent shell or loaded from `~/.localrc`.
 
 Regression tests use the public `--check` CLI with a fake Claude executable:
 

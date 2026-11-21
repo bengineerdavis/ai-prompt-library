@@ -169,7 +169,7 @@ def main() -> int:
         "--oauth",
         dest="keyless_oauth",
         action="store_true",
-        help="unset subscription-overriding credentials after loading ~/.localrc",
+        help="remove subscription credentials after loading ~/.localrc; keep other environment settings",
     )
     parser.add_argument(
         "--project-settings",

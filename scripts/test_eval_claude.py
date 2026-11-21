@@ -29,6 +29,7 @@ if log:
                 "api_key": os.environ.get("ANTHROPIC_API_KEY"),
                 "auth_token": os.environ.get("ANTHROPIC_AUTH_TOKEN"),
                 "oauth_token": os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"),
+                "base_url": os.environ.get("ANTHROPIC_BASE_URL"),
             })
             + "\n"
         )
@@ -125,7 +126,13 @@ class PreflightTest(unittest.TestCase):
         self.assertNotIn(PRIVATE_ENDPOINT, output)
         self.assertNotIn("synthetic-test-credential", output)
 
-    def claude_calls(self, scenario: str, *arguments: str, localrc_credentials: bool = False) -> list[dict]:
+    def claude_calls(
+        self,
+        scenario: str,
+        *arguments: str,
+        localrc_credentials: bool = False,
+        localrc_endpoint: bool = False,
+    ) -> list[dict]:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
             bin_dir = home / "bin"
@@ -134,12 +141,19 @@ class PreflightTest(unittest.TestCase):
             claude.write_text(f"#!{sys.executable}\n" + FAKE_CLAUDE)
             claude.chmod(0o755)
             log = home / "claude.json"
+            localrc_lines = []
             if localrc_credentials:
-                (home / ".localrc").write_text(
-                    "export ANTHROPIC_API_KEY='synthetic-local-key'\n"
-                    "export ANTHROPIC_AUTH_TOKEN='synthetic-local-bearer'\n"
-                    "export CLAUDE_CODE_OAUTH_TOKEN='synthetic-local-oauth'\n"
+                localrc_lines.extend(
+                    [
+                        "export ANTHROPIC_API_KEY='synthetic-local-key'",
+                        "export ANTHROPIC_AUTH_TOKEN='synthetic-local-bearer'",
+                        "export CLAUDE_CODE_OAUTH_TOKEN='synthetic-local-oauth'",
+                    ]
                 )
+            if localrc_endpoint:
+                localrc_lines.append("export ANTHROPIC_BASE_URL='https://synthetic-proxy.invalid'")
+            if localrc_lines:
+                (home / ".localrc").write_text("\n".join(localrc_lines) + "\n")
             environment = os.environ.copy()
             environment.update(
                 HOME=str(home),
@@ -182,6 +196,20 @@ class PreflightTest(unittest.TestCase):
                     self.assertIsNone(call["api_key"])
                     self.assertIsNone(call["auth_token"])
                     self.assertIsNone(call["oauth_token"])
+
+    def test_keyless_oauth_preserves_non_credential_endpoint_configuration(self) -> None:
+        calls = self.claude_calls(
+            "success",
+            "--keyless-oauth",
+            "--check",
+            localrc_credentials=True,
+            localrc_endpoint=True,
+        )
+        for call in calls:
+            self.assertIsNone(call["api_key"])
+            self.assertIsNone(call["auth_token"])
+            self.assertIsNone(call["oauth_token"])
+            self.assertEqual(call["base_url"], "https://synthetic-proxy.invalid")
 
     def test_isolated_retry_reaches_preflight(self) -> None:
         calls = self.claude_calls("success", "--keyless-oauth", "--project-settings", "--check")

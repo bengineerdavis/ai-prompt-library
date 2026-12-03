@@ -9,7 +9,7 @@ labels:
   - worktrees
   - lifecycle
 priority: high
-updated_date: 2026-12-03 16:19
+updated_date: 2026-12-03 16:22
 ---
 
 ## Description
@@ -67,6 +67,8 @@ The orchestration claim list was empty at inspection time, but active MCP/robore
 
 2026-11-21 PR-2 readiness check: `pr2-eval-followups-delivery` is seven commits ahead of its merge base with main and nine commits behind origin/main (remote main `e81b214`). It has an uncommitted review-119 response preserving non-credential endpoint configuration in keyless OAuth. `python3 -m unittest scripts.test_eval_claude` passes 14 tests; file-scoped pre-commit through `mise x pipx:pre-commit@4.7.0` passes. The prior review job 119 is open with one low finding. Preserve its staged `.lore.md`, unstaged `AGENTS.md`, and `.scratch/` review artifact. This session is based in `contextual-pseudonymization`, has no active Backlog claim, and did not commit or rebase the PR-2 worktree. An implementation session needs explicit maintainer authorization to claim APL-24, preserve the review response as a separate commit, rebase, test, and review the combined branch.
 2026-12-03: PR #12 merged as 0055fe8. Local main rebased its unrelated APL-29 commit onto the merge and restored the preserved shared-file changes. The pr2-eval-followups-rebased branch is merged, but its worktree has Lore/AGENTS churn and a local PR body; cleanup remains conditional on a fresh clean-status check.
+2026-12-03 cleanup: the rebased worktree is fully merged at 9a74ffa and carries only Lore/AGENTS churn plus the session-created .pr-body.md. Its conversation history is imported before removal; its branch is retained. The original pr2-final-check and detached PR-2 checkout remain separate preserved worktrees pending their unique-work dispositions.
+2026-12-03: Removed pr2-eval-followups-rebased after PR #12 merged and all feature files matched the merged commit. Retained its branch. Imported conversations were already present in Lore. Generated Lore/AGENTS changes and the session-created PR body are backed up under the approved opencode temporary directory, not treated as feature work.
 
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
 

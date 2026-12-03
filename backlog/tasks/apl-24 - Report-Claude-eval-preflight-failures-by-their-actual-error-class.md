@@ -1,7 +1,7 @@
 ---
 id: APL-24
 title: Report Claude eval preflight failures by their actual error class
-status: To Do
+status: Done
 created_date: 2026-11-12 21:36
 labels:
   - eval
@@ -12,13 +12,11 @@ references:
   - scripts/eval-claude-isolated
   - scripts/test_eval_claude.py
   - scripts/README.md
-updated_date: 2026-12-03 01:27
+updated_date: 2026-12-03 16:19
 orchestration:
-  status_key: inprogress
-  lease_owner: opencode-pr2-readiness-20261121
-  lease_expires_at: '2026-11-21T20:03:26.610057Z'
-  idempotency_key: pr2-readiness-20261121
-  version: 1
+  status_key: todo
+  idempotency_key: pr12-merged-release-20261203
+  version: 2
 ---
 
 ## Description
@@ -63,6 +61,7 @@ The maintainer chose keyless OAuth with --oauth retained as a compatibility alia
 Implemented keyless OAuth as the explicit primary flag with --oauth retained as a compatibility alias; API-key, bearer, and explicit OAuth environment credentials are removed for that process only after loading ~/.localrc. Error classes distinguish rejected keys, actual authentication expiry, tool-schema failures, timeouts, and other non-authentication failures without printing raw provider diagnostics. --project-settings isolates both preflight and the real Skillet eval through a temporary custom harness, preserves low-effort parity, and removes temporary configuration. Fourteen public-CLI tests pass on the worktree, including timeout, local-file credential, and non-credential endpoint-preservation regressions. Following review job 119 finding 1, the documented contract explicitly separates keyless OAuth credential selection from --project-settings endpoint isolation; non-credential ~/.localrc exports remain unchanged. Live keyless project-settings preflight succeeds. The real default path still rejects tool schemas through the configured provider/proxy and is reported as such, not as OAuth expiry. No global Claude settings or authored .skillet.yaml changed.
 2026-11-21: Reopened with maintainer authorization to commit the preserved review-119 response, rebase the unpublished branch onto current main, and validate/review before any merge.
 2026-12-02: Preserved branch replayed as pr2-eval-followups-rebased onto origin/main e81b214; eight commits, zero behind. Review of the aggregate 12-file diff found no actionable defects. Fourteen public-CLI tests, scoped pre-commit, Skillet validation/freshness, and live keyless project-settings preflight pass. The original dirty delivery worktree is preserved; its Lore, AGENTS.md, and .scratch files were not stashed or restored. Branch is awaiting maintainer merge approval, not yet merged or published.
+2026-12-03: PR #12 merged to main as 0055fe8. Fourteen public-CLI regression tests, live keyless project-settings preflight, scoped pre-commit, and aggregate review passed on the rebased delivery. The merge preserves the original dirty worktree; only the clean rebased branch is eligible for post-merge cleanup.
 
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
 
@@ -101,6 +100,24 @@ metadata:
 ```
 
 Finish preserved review-119 response, rebase unpublished branch, and validate/review before merge.
+
+<!-- RUN_HISTORY_ENTRY:END -->
+
+<!-- RUN_HISTORY_ENTRY:BEGIN -->
+
+```yaml
+event_id: run-7d42916a8e11438e83f028ec67f5acf7
+type: release_task
+actor: opencode-pr2-readiness-20261121
+timestamp: '2026-12-03T16:21:04.170004Z'
+result: succeeded
+idempotency_key: pr12-merged-release-20261203
+task_id: APL-24
+from_status: inprogress
+to_status: todo
+```
+
+Merged PR #12 as 0055fe8; validation complete.
 
 <!-- RUN_HISTORY_ENTRY:END -->
 

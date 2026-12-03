@@ -10,7 +10,7 @@ references:
   - skills/structure-authoring/spec.md
   - skills/structure-authoring/SKILL.md
   - skills/structure-authoring/evals/cases/interview-only-on-decision-changing-choices.yaml
-updated_date: 2026-11-12 21:38
+updated_date: 2026-12-03 16:19
 ---
 
 ## Description
@@ -52,6 +52,7 @@ Approved by the maintainer 2026-11-11 as the scoped behavioral follow-up. Recrea
 <!-- SECTION:IMPLEMENTATION_NOTES:BEGIN -->
 
 Final measured evidence on rendered spec 7dbed27a2daa (structure-authoring 1.0.1), each latest case measured once: focused-question pass (19.6s); mixed-language executable rules pass (119.9s); skill-library executable rules pass (234.0s, temporary diagnostic timeout 1200s). Earlier focused-question attempts passed twice but the intermediate wording failed once by enforcing before asking; the final wording closes the observed exemption loophole. Earlier mixed-language wording over-triggered on declared preservation rules; the final wording restores enforcement. The first final skill-library trial hit Skillet's default 300s timeout and was inconclusive; the extended diagnostic passed. Review job 101 finding 1 led to a later judge correction: the focused-question case now explicitly rejects enforcement created, changed, or applied before the answer. Its corrected case passed once in 19.5s. Single-trial passes do not establish a stable pass rate. Structural validation and freshness pass, and the current-main combined alint gate passes.
+2026-12-03: Merged through PR #12 as merge commit 0055fe8. Rebased delivery passed the focused-question contract, Skillet validation, scoped pre-commit, and review. Existing behavioral eval measurements remain limited as recorded; no new behavioral pass-rate claim.
 
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
 

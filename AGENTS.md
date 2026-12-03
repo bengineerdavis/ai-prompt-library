@@ -97,6 +97,15 @@ it will send you into work that has been deliberately undone. Edit the task to
 record the correction and its reason rather than silently building something
 different.
 
+## Worktree lifecycle
+
+One writer owns each task worktree. Reconcile the work through its backlog
+task, then merge it to `main` after review and explicit maintainer approval.
+Prune the worktree only after that merge succeeds and its status is clean.
+Track the remaining dispositions in APL-28; preserve dirty work even when its
+claim has expired. Lore's cross-worktree import retains conversations, not
+uncommitted files.
+
 ## Specs to consult before restructuring
 
 - `BUNDLER.md` — bundler behavior and config shape.
@@ -148,3 +157,9 @@ Generated from `.alint.yml` by `alint export-agents-md`. Re-run after editing th
 - **`skills-have-authoring-specs`**: dir_contains rule
 
 <!-- alint:end -->
+
+<!-- This section is maintained by the coding agent via lore (https://github.com/BYK/loreai) -->
+## Long-term Knowledge
+
+For long-term knowledge entries managed by [lore](https://github.com/BYK/loreai) (gotchas, patterns, decisions, architecture), see [`.lore.md`](.lore.md) in the project root.
+<!-- End lore-managed section -->

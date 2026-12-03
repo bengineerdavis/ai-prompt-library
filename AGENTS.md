@@ -12,7 +12,8 @@ everything is Markdown; the only root executable is `bundle.py`.
 - `impromptu/` — a separate sub-project with its own `pyproject.toml`, ruff config,
   and docs. It is being extracted to its own repo; do not treat it as part of the
   prompt library or apply library conventions to it.
-- `tests/`, `tools/`, `examples/` — empty placeholders. There is no test suite.
+- `tests/`, `tools/`, `examples/` — empty placeholders. The validation tests
+  live beside the scripts they exercise under `scripts/`.
 - `generated/` (root and per-collection) — bundler output, not authored source. Safe
   to overwrite; never hand-edit.
 
@@ -78,7 +79,8 @@ Rules that bite:
   sources `~/.localrc`, preflights the credential, and fails fast with the exact
   refresh command instead of hanging ~10 minutes. `ANTHROPIC_API_KEY` set in
   `~/.localrc` overrides OAuth login — a stale key there is the usual cause of
-  401/timeout even after `claude auth login`. `--oauth` forces the OAuth path.
+  401/timeout even after `claude auth login`. `--keyless-oauth` (alias
+  `--oauth`) removes environment credentials so saved-login OAuth can be used.
 
 ## Tasks
 

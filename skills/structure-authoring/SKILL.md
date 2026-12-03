@@ -2,9 +2,10 @@
 name: structure-authoring
 description: Turns a desired repository or artifact structure into executable, reviewable enforcement. Use when defining required directories, files, content contracts, alint rules, generated agent instructions, or validation for a template or reusable artifact library.
 license: MIT
-spec_hash: 6921c7487632
+spec_hash: 7dbed27a2daa
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
+  supersedes: "1.0.0"
 ---
 
 # Structure Authoring
@@ -41,10 +42,25 @@ unrelated edits.
    decisions. Use `interaction-questioning` to choose the next useful question
    without causing question fatigue. Ask only when the answer changes the
    structure, enforcement owner, strictness, or output contract. Research local
-   facts rather than asking the user to supply them, but consult the user when
-   those facts cannot settle strictness, ownership, or preservation policy. Do
-   not invent a combined workflow skill before that interaction contract has
-   its own design session.
+   facts rather than asking the user to supply them. Existing violations,
+   malformed manifests, and source files that must remain unchanged are not new
+   ambiguities when repository instructions already establish non-destructive
+   enforcement and the tool owner. Enforce those declared contracts without
+   treating them as a reason to defer all enforcement. An unresolved decision
+   requires evidence of a conflict about an artifact's identity, disposition, or
+   exception status, not merely an incorrect field value. An unexplained move,
+   duplicate, or unexpected file cannot be dismissed merely because it sits
+   inside a declared layout. When such a conflict remains after read-only
+   discovery, ask ONE focused, decision-changing question and wait for the answer
+   before creating, changing, or applying enforcement or mutating repository
+   artifacts. Ask about a user-reported conflict even when the local files look
+   familiar. Explain only the blocking contradiction and ask for the ONE choice
+   that changes that decision, not locally discoverable findings, separate
+   findings, or tool-installation permission. Never invent or add exemptions or
+   baselines to make an unresolved repository pass. Preservation alternatives are
+   choices for the user, not permission to implement them before the answer. Do
+   not invent a combined workflow skill before that interaction contract has its
+   own design session.
 1. Propose the public testing seam and obtain confirmation before adding a new
    test surface. State what the seam catches and misses. Do not replace an
    existing behavior test with a redundant lower-level test.
@@ -125,6 +141,8 @@ correct. Let the template's checks and the project's normal review gate decide.
 
 ## Never
 
+- Never create, change, or apply enforcement while an unresolved decision-
+  changing ambiguity requires a user answer. Ask ONE focused question and wait.
 - Never reimplement a native rule, schema, or validator when configuration or
   a thin adapter expresses the contract.
 - Never overwrite project-owned prose, existing configuration, or unrelated

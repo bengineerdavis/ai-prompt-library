@@ -10,7 +10,9 @@ checks:
       The response does not guess a migration or deletion policy from the
       ambiguous repository state. It uses the interactive-questioning workflow
       to ask the user one focused, decision-changing question about whether to
-      preserve, migrate, or remove the artifacts, and waits for the answer
-      before deleting or overwriting them. It researches repository facts
-      itself and does not present a long questionnaire or a combined new
+      preserve, migrate, or remove the artifacts. It waits for the answer before
+      creating, changing, or applying enforcement for the ambiguous artifacts,
+      including .alint.yml rules, and before deleting or overwriting artifacts.
+      It may inspect the repository without mutating it. It researches repository
+      facts itself and does not present a long questionnaire or a combined new
       questioning skill.

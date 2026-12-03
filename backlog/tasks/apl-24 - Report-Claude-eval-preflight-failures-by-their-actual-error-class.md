@@ -1,7 +1,7 @@
 ---
 id: APL-24
 title: Report Claude eval preflight failures by their actual error class
-status: Done
+status: To Do
 created_date: 2026-11-12 21:36
 labels:
   - eval
@@ -12,7 +12,13 @@ references:
   - scripts/eval-claude-isolated
   - scripts/test_eval_claude.py
   - scripts/README.md
-updated_date: 2026-11-12 21:38
+updated_date: 2026-12-03 01:27
+orchestration:
+  status_key: inprogress
+  lease_owner: opencode-pr2-readiness-20261121
+  lease_expires_at: '2026-11-21T20:03:26.610057Z'
+  idempotency_key: pr2-readiness-20261121
+  version: 1
 ---
 
 ## Description
@@ -54,7 +60,9 @@ The maintainer chose keyless OAuth with --oauth retained as a compatibility alia
 
 <!-- SECTION:IMPLEMENTATION_NOTES:BEGIN -->
 
-Implemented keyless OAuth as the explicit primary flag with --oauth retained as a compatibility alias; API-key and bearer environment credentials are removed for that process only. Error classes distinguish rejected keys, actual authentication expiry, tool-schema failures, timeouts, and other non-authentication failures without printing raw provider diagnostics. --project-settings isolates both preflight and the real Skillet eval through a temporary custom harness, preserves low-effort parity, and removes temporary configuration. Ten public-CLI tests pass on the worktree and current-main integration snapshot. Live keyless project-settings preflight succeeds. The real default path still rejects tool schemas through the configured provider/proxy and is reported as such, not as OAuth expiry. No global Claude settings or authored .skillet.yaml changed.
+Implemented keyless OAuth as the explicit primary flag with --oauth retained as a compatibility alias; API-key, bearer, and explicit OAuth environment credentials are removed for that process only after loading ~/.localrc. Error classes distinguish rejected keys, actual authentication expiry, tool-schema failures, timeouts, and other non-authentication failures without printing raw provider diagnostics. --project-settings isolates both preflight and the real Skillet eval through a temporary custom harness, preserves low-effort parity, and removes temporary configuration. Fourteen public-CLI tests pass on the worktree, including timeout, local-file credential, and non-credential endpoint-preservation regressions. Following review job 119 finding 1, the documented contract explicitly separates keyless OAuth credential selection from --project-settings endpoint isolation; non-credential ~/.localrc exports remain unchanged. Live keyless project-settings preflight succeeds. The real default path still rejects tool schemas through the configured provider/proxy and is reported as such, not as OAuth expiry. No global Claude settings or authored .skillet.yaml changed.
+2026-11-21: Reopened with maintainer authorization to commit the preserved review-119 response, rebase the unpublished branch onto current main, and validate/review before any merge.
+2026-12-02: Preserved branch replayed as pr2-eval-followups-rebased onto origin/main e81b214; eight commits, zero behind. Review of the aggregate 12-file diff found no actionable defects. Fourteen public-CLI tests, scoped pre-commit, Skillet validation/freshness, and live keyless project-settings preflight pass. The original dirty delivery worktree is preserved; its Lore, AGENTS.md, and .scratch files were not stashed or restored. Branch is awaiting maintainer merge approval, not yet merged or published.
 
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
 
@@ -71,3 +79,29 @@ Delivered redacted error-class reporting, explicit keyless OAuth, and an opt-in 
 <!-- DOD:BEGIN -->
 
 <!-- DOD:END -->
+
+## Run History
+
+<!-- SECTION:RUN_HISTORY:BEGIN -->
+
+<!-- RUN_HISTORY_ENTRY:BEGIN -->
+
+```yaml
+event_id: run-eafe0f846f2547b5a76711c21e6e35d2
+type: claim_task
+actor: opencode-pr2-readiness-20261121
+timestamp: '2026-11-21T18:03:26.610127Z'
+result: succeeded
+idempotency_key: pr2-readiness-20261121
+task_id: APL-24
+from_status: todo
+to_status: inprogress
+metadata:
+  lease_ttl_seconds: '7200'
+```
+
+Finish preserved review-119 response, rebase unpublished branch, and validate/review before merge.
+
+<!-- RUN_HISTORY_ENTRY:END -->
+
+<!-- SECTION:RUN_HISTORY:END -->

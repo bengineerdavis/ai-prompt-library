@@ -44,16 +44,46 @@ vocabulary and decisions, and `interaction-questioning` to select the next
 useful question without causing question fatigue. It SHALL research facts that
 are available locally instead of asking the user to supply them. It SHALL ask
 the user when a repository fact cannot settle the desired strictness, ownership,
-or preservation policy. It SHALL NOT create a new combined workflow skill
-before that interaction contract has its own design session.
+or preservation policy. Existing violations, malformed manifests, and source
+files that must remain unchanged are not new ambiguities when repository
+instructions already establish non-destructive enforcement and the tool owner.
+The agent SHALL enforce those declared contracts without treating them as a
+reason to defer all enforcement. For this question gate, an unresolved decision
+requires evidence of a conflict about an artifact's identity, disposition, or
+exception status, not merely an incorrect field value. An unexplained move,
+duplicate, or unexpected file cannot be dismissed merely because it sits inside
+a declared layout. After read-only discovery, if a genuinely unresolved decision
+remains, it SHALL ask ONE focused question and SHALL wait for the answer before
+creating, changing, or applying enforcement or mutating repository artifacts.
+It SHALL explain only the blocking contradiction and ask for the ONE choice that
+changes that decision, not research findings it can discover locally, separate
+findings, or tool-installation permission. It SHALL NOT invent or add exemptions
+or baselines to make an unresolved repository pass. Preservation alternatives
+are options for the user to choose, not a license to implement them before the
+answer. It SHALL NOT create a new combined workflow skill before that interaction
+contract has its own design session.
+
+#### Scenario: Existing violations have declared ownership and preservation rules
+
+- **WHEN** a repository instructs the agent to preserve source files and enforce
+  manifest paths, and an existing manifest declares a stale path
+- **THEN** the agent adds non-destructive enforcement that reports the violation
+  through the designated tool, without asking whether to migrate the package or
+  treating the stale path as a reason to defer enforcement.
 
 #### Scenario: A repository has a conflicting structure
 
-- **WHEN** the existing artifacts do not reveal whether they should be repaired
-  in place, migrated, or preserved as exceptions
+- **WHEN** the user reports an artifact conflict or the agent finds an
+  unexplained move, duplicate, or unexpected file whose repair, removal, or
+  exception status is not explicitly established by repository instructions
 - **THEN** the agent uses the existing questioning and domain-discovery skills
-  to ask that decision-changing question before writing destructive rules or
-  deleting files, rather than guessing a migration policy.
+  to ask ONE focused, decision-changing question and waits for the answer before
+  creating, changing, or applying enforcement or mutating repository artifacts.
+  It asks about the reported conflict even when the local files look familiar.
+  It explains only the contradiction that blocks the choice and does not bundle
+  locally discoverable findings, unrelated findings, or tool-installation
+  permission into the question. It does not invent exemptions or baselines to
+  make the unresolved repository pass.
 
 ### Behavior: Confirm the public testing seam before writing tests
 

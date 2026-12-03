@@ -59,6 +59,13 @@ repos:
         pass_filenames: false
         files: ^(scripts/(check_skillet_freshness|test_check_skillet_freshness)\.py|skills/research/(SKILL\.md|spec\.md))$
 
+      - id: claude-preflight-test
+        name: Claude eval preflight
+        entry: python3 scripts/test_eval_claude.py
+        language: system
+        pass_filenames: false
+        files: ^scripts/(eval-claude|eval-claude-isolated|test_eval_claude\.py)$
+
       # Refresh generated agent instructions only when its owning rule changes.
       - id: alint-agents-md
         name: alint AGENTS.md

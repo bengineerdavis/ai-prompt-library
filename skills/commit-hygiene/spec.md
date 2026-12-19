@@ -56,7 +56,9 @@ A logical change is one whose subject line needs no "and".
 
 The agent SHALL name the paths it intends to commit on the `git commit` command
 itself rather than relying on whatever is already staged, so that a concurrently
-running process cannot contribute files to the commit.
+running process cannot contribute files to the commit. A rename or deletion
+SHALL name both the old and the new path, because naming only the new path
+leaves the old file's removal out of the commit.
 
 #### Scenario: Another session has staged an unrelated file
 
@@ -64,6 +66,13 @@ running process cannot contribute files to the commit.
   and the agent has just edited `mine.py`
 - **WHEN** the agent commits its own work
 - **THEN** the resulting commit contains `mine.py` and not `other.py`
+
+#### Scenario: A tracked file is renamed or deleted
+
+- **GIVEN** a commit that renames `old.py` to `new.py`
+- **WHEN** the agent commits with `git commit -o new.py`
+- **THEN** the commit still contains `old.py`, because its removal was not
+  named; the agent names both `old.py` and `new.py` in `-o`
 
 ### Behavior: Message detail is proportional to the change
 

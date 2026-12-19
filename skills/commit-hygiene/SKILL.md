@@ -1,7 +1,7 @@
 ---
 name: commit-hygiene
 description: Keeps commits scoped to one logical change, sizes the message to the change rather than padding it, names the paths being committed so a concurrent process cannot contribute files, and checks afterwards that the commit contains what was intended. Use when committing work, dividing finished changes into commits, or reviewing whether a commit's scope and message match.
-spec_hash: 204653837d70
+spec_hash: 5b0c28219ab3
 ---
 
 # Commit Hygiene
@@ -123,6 +123,10 @@ reader knowing that a bare pathspec implies it. Use it whenever
 anything else might be touching the repo — a parallel agent, a watcher, a
 teammate's script. `git add -A` and bare `git commit` are how unrelated files
 end up under someone else's subject line.
+
+A rename or deletion is two paths: name both the old path and the new path in
+`-o`. Naming only the new path leaves the old file in the commit — its removal
+is a change of its own, and hooks will still see both files.
 
 ## Then verify
 

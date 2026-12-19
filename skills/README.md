@@ -89,7 +89,7 @@ The decision record — dotagents over skills.sh and per-tool config — lives i
 | Skill                                               | Purpose                                                                                                                  |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [aboyeur](aboyeur/)                                 | Reads a repo's own files and generates its `mise.toml`: tools, env, wired tasks, system packages, cross-platform checks. |
-| [commit-hygiene](commit-hygiene/)                   | One logical change per commit, message sized to the change, commit by path, verify the contents afterwards.              |
+| [commit-hygiene](commit-hygiene/)                   | One logical change per commit, message sized to the change, commit by path (renames name both paths), verify afterwards. |
 | [interaction-questioning](interaction-questioning/) | Discovers and confirms the user's real goal with adaptive, one-question-at-a-time questioning.                           |
 | [lore-plugins](lore-plugins/)                       | Manages the LoreAI OpenCode plugin: install, update, diagnose, and the V1-to-V2 port of `@loreai/opencode`.              |
 | [lore-plugins-reference](lore-plugins-reference/)   | The canonical facts about the LoreAI plugin ecosystem (packages, CLI, paths, port, V2 incompatibility).                  |

@@ -80,8 +80,13 @@ specific skill, and delegates detailed research patterns to specific workflows.
 Session reference: OpenCode `ses_e86d17045ffe1HLPEq3DR0VSi1` (2026-12-20).
 Context/evidence map:
 `/home/bdavis/.cache/tmp/opencode/handoff-research-workflow-2026-12-20.md`
-(temporary; delete after use). Fresh sessions should claim the task first and
-use the `handoff` skill when transferring context.
+(temporary; delete after use).
+
+Fresh-session pickup: claim this task in a worktree from current `main`, read
+this task and the linked handoff context map, and call the `handoff` skill when
+transferring to another session. The task record and repository artifacts
+remain authoritative if the temporary map is gone; delete the map once the work
+is complete or abandoned.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

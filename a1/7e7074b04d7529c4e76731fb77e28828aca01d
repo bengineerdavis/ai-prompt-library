@@ -1,0 +1,22 @@
+GLOSSARY.md
+  h_3789f648fd203c 1-37
+skills/README.md
+  h_3789f648fd203c 101
+skills/session-map/SKILL.md
+  h_3789f648fd203c 1-104
+skills/session-map/references/collection.md
+  h_3789f648fd203c 1-228
+skills/session-map/spec.md
+  h_3789f648fd203c 1-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a17e7074b04d7529c4e76731fb77e28828aca01d",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

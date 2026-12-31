@@ -1,0 +1,14 @@
+"backlog/tasks/apl-30 - Author-a-research-workflow-router-for-research-requests.md"
+  h_3789f648fd203c 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2b97cf4f96446046a3a657448792ad661c3630c2",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+skills/README.md
+  h_3789f648fd203c 92
+skills/commit-hygiene/SKILL.md
+  h_3789f648fd203c 4,127-130
+skills/commit-hygiene/spec.md
+  h_3789f648fd203c 59-61,70-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "88993d76c2a22cc7035b1d95c6a9a8a68867df50",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

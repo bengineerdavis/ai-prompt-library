@@ -1,0 +1,16 @@
+"backlog/tasks/apl-30 - Author-a-research-workflow-router-for-research-requests.md"
+  h_3789f648fd203c 6-8,41,49-53,63-68,72-73,79-84,89
+"backlog/tasks/apl-31 - Name-the-research-workflow-skill-and-settle-supersession.md"
+  h_3789f648fd203c 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "54000c592dd9584eb260434decd092f9533f8f5f",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

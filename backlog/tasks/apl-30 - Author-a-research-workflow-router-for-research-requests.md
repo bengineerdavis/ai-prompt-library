@@ -5,12 +5,13 @@ status: To Do
 created_date: 2026-12-20 23:22
 updated_date: 2026-12-21 02:02
 dependencies:
-- APL-31
+  - APL-31
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+
 Research requests currently land on separate skills and prompts with no common
 entry point: `research` (parallel evidence gathering and adversarial
 validation), `review-best-practices`, the older generic
@@ -21,6 +22,18 @@ sufficient, and then routes to a specific research approach, an orchestrated
 pipeline, or a skill that fits; the same questioning discipline should be
 applied to research agents, while detailed workflows and research patterns are
 elaborated in their own places.
+
+**Settled identity (APL-31, 2026-12-31).** Author this skill as
+**`research-router`** at `skills/research-router/` (the name cleared every
+gating namespace in the APL-31 naming decision). Supersession:
+`research-router` supersedes and retires the older generic
+`prompts/research/research/SKILL.md` as the research entry point — migrate its
+confidence and source-authority labeling, primary-source-first, executable
+verification-recipe, version/date-pinning, gap-reporting, lead-with-answer, and
+narrow/comparative/broad scope-classification behaviors — and **retains**
+`skills/research` as the delegated deep research-swarm engine without renaming
+or rewriting it. Do not use the token `research`: Matt Pocock's `research`
+symlink shadows it in OpenCode.
 
 Ship:
 
@@ -87,16 +100,20 @@ this task and the linked handoff context map, and call the `handoff` skill when
 transferring to another session. The task record and repository artifacts
 remain authoritative if the temporary map is gone; delete the map once the work
 is complete or abandoned.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
+
 <!-- AC:BEGIN -->
+
 - [ ] #1 The library skill named by APL-31 exists with spec.md and a validated rendered SKILL.md that frames the research question, checks context sufficiency with grilling and interaction-questioning, confirms the brief before routing, and applies the selected supersession/rename of the existing research skill.
 - [ ] #2 A routing model covers research approaches and types (narrow fact lookup, comparative, landscape/prior-art, adversarial/deep swarm, codebase investigation, experiment/prototype, divergent ideation) and selects a specific skill or an orchestrated pipeline, delegating detailed workflows and patterns to extensible references or child workflows.
 - [ ] #3 The skill defines applying the same grilling and interaction-questioning discipline to research agents for brief/context sufficiency before work and assumption/finding interrogation during validation.
 - [ ] #4 Composition and handoff rules for existing skills, evidence labels, uncertainty/dissent preservation, and reporting shape are documented.
 - [ ] #5 The authored skill passes npx -y @sentry/skillet@latest validate skills/<name> --json and scripts/check_skillet_freshness.py, and skills/README.md contains one row for it.
 - [ ] #6 backlog-py board shows APL-30 with its full description and every acceptance criterion.
+
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -112,5 +129,7 @@ is complete or abandoned.
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Definition of Done
+
 <!-- DOD:BEGIN -->
+
 <!-- DOD:END -->

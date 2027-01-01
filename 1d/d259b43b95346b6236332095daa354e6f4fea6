@@ -1,0 +1,23 @@
+"backlog/tasks/apl-35 - Mine-the-retired-lore-export-into-repo-native-memory.md"
+  s_e423fb262eaa1b::t_eb09da2a19fb4b 11,29,33,35,38,54,56
+  s_e423fb262eaa1b::t_821977b879ef90 1-10,12-28,30-32,34,36-37,39-53,55,57
+"backlog/tasks/apl-36 - Recover-the-session-map-skill-from-commit-a17e707.md"
+  s_e423fb262eaa1b::t_eb09da2a19fb4b 11,27,31,33,37,53,55
+  s_e423fb262eaa1b::t_2068240a21b5ee 1-10,12-26,28-30,32,34-36,38-52,54,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1dd259b43b95346b6236332095daa354e6f4fea6",
+  "prompts": {},
+  "sessions": {
+    "s_e423fb262eaa1b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e3458f315ffe6qN0Uxxf1EvhhF",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": null
+    }
+  }
+}

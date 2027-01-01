@@ -1,0 +1,23 @@
+"backlog/tasks/apl-32 - Spec-the-context-seeder-skill.md"
+  s_58dd047bb2c2be::t_43f468e517d9f7 1-68
+"backlog/tasks/apl-33 - Build-the-context-capture-scripts-for-the-seeder-skill.md"
+  s_58dd047bb2c2be::t_02ffa656405745 1-63
+"backlog/tasks/apl-34 - Make-the-context-seeder-skill-ccc-installable.md"
+  s_58dd047bb2c2be::t_a06eed36ee753e 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b92d611d38e8204cae25659dfb07f335c6f1204",
+  "prompts": {},
+  "sessions": {
+    "s_58dd047bb2c2be": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d2d8db4d9ffegLjre2zPCasesk",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

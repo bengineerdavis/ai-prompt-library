@@ -1,11 +1,11 @@
 ---
 id: APL-30
 title: Author a research workflow router for research requests
-status: To Do
+status: In Progress
 created_date: 2026-12-20 23:22
-updated_date: 2026-12-21 02:02
+updated_date: 2027-01-01 05:32
 dependencies:
-  - APL-31
+- APL-31
 ---
 
 ## Description

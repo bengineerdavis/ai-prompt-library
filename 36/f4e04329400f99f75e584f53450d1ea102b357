@@ -1,0 +1,19 @@
+"backlog/tasks/apl-30 - Author-a-research-workflow-router-for-research-requests.md"
+  s_b1705fb8c46288::t_895deed015feab 4,6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "36f4e04329400f99f75e584f53450d1ea102b357",
+  "prompts": {},
+  "sessions": {
+    "s_b1705fb8c46288": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86d17045ffe1HLPEq3DR0VSi1",
+        "model": "~deepseek/deepseek-flash-latest"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

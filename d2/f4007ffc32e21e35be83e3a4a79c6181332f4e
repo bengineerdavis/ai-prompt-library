@@ -1,0 +1,19 @@
+docs/context-seeder-skill-handoff.md
+  s_4719eb463ffac8::t_5e462412556015 1-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2f4007ffc32e21e35be83e3a4a79c6181332f4e",
+  "prompts": {},
+  "sessions": {
+    "s_4719eb463ffac8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d449ab5f2ffe3SHQLhynsgYvTQ",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

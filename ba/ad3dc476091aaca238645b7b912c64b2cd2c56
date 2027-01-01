@@ -1,0 +1,21 @@
+"backlog/tasks/apl-35 - Mine-the-retired-lore-export-into-repo-native-memory.md"
+  s_e423fb262eaa1b::t_821977b879ef90 1-50
+"backlog/tasks/apl-36 - Recover-the-session-map-skill-from-commit-a17e707.md"
+  s_e423fb262eaa1b::t_2068240a21b5ee 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "baad3dc476091aaca238645b7b912c64b2cd2c56",
+  "prompts": {},
+  "sessions": {
+    "s_e423fb262eaa1b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e3458f315ffe6qN0Uxxf1EvhhF",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

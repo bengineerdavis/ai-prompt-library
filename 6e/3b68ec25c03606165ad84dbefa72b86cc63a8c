@@ -1,0 +1,21 @@
+"backlog/tasks/apl-30 - Author-a-research-workflow-router-for-research-requests.md"
+  s_b1705fb8c46288::t_e43341207e5979 8,14,26-37,103,107,109,116,132,134
+"backlog/tasks/apl-31 - Name-the-research-workflow-skill-and-settle-supersession.md"
+  s_b1705fb8c46288::t_fc3f7620a2b279 4,6,12,66,70,72-77,84-118,125-126,130,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e3b68ec25c03606165ad84dbefa72b86cc63a8c",
+  "prompts": {},
+  "sessions": {
+    "s_b1705fb8c46288": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86d17045ffe1HLPEq3DR0VSi1",
+        "model": "~deepseek/deepseek-flash-latest"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}

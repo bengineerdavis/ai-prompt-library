@@ -1,11 +1,11 @@
 ---
 id: APL-30
 title: Author a research workflow router for research requests
-status: In Progress
+status: Done
 created_date: 2026-12-20 23:22
-updated_date: 2027-01-01 05:32
+updated_date: 2027-01-01 06:32
 dependencies:
-- APL-31
+  - APL-31
 ---
 
 ## Description
@@ -107,12 +107,12 @@ is complete or abandoned.
 
 <!-- AC:BEGIN -->
 
-- [ ] #1 The library skill named by APL-31 exists with spec.md and a validated rendered SKILL.md that frames the research question, checks context sufficiency with grilling and interaction-questioning, confirms the brief before routing, and applies the selected supersession/rename of the existing research skill.
-- [ ] #2 A routing model covers research approaches and types (narrow fact lookup, comparative, landscape/prior-art, adversarial/deep swarm, codebase investigation, experiment/prototype, divergent ideation) and selects a specific skill or an orchestrated pipeline, delegating detailed workflows and patterns to extensible references or child workflows.
-- [ ] #3 The skill defines applying the same grilling and interaction-questioning discipline to research agents for brief/context sufficiency before work and assumption/finding interrogation during validation.
-- [ ] #4 Composition and handoff rules for existing skills, evidence labels, uncertainty/dissent preservation, and reporting shape are documented.
-- [ ] #5 The authored skill passes npx -y @sentry/skillet@latest validate skills/<name> --json and scripts/check_skillet_freshness.py, and skills/README.md contains one row for it.
-- [ ] #6 backlog-py board shows APL-30 with its full description and every acceptance criterion.
+- [x] #1 The library skill named by APL-31 exists with spec.md and a validated rendered SKILL.md that frames the research question, checks context sufficiency with grilling and interaction-questioning, confirms the brief before routing, and applies the selected supersession/rename of the existing research skill.
+- [x] #2 A routing model covers research approaches and types (narrow fact lookup, comparative, landscape/prior-art, adversarial/deep swarm, codebase investigation, experiment/prototype, divergent ideation) and selects a specific skill or an orchestrated pipeline, delegating detailed workflows and patterns to extensible references or child workflows.
+- [x] #3 The skill defines applying the same grilling and interaction-questioning discipline to research agents for brief/context sufficiency before work and assumption/finding interrogation during validation.
+- [x] #4 Composition and handoff rules for existing skills, evidence labels, uncertainty/dissent preservation, and reporting shape are documented.
+- [x] #5 The authored skill passes npx -y @sentry/skillet@latest validate skills/<name> --json and scripts/check_skillet_freshness.py, and skills/README.md contains one row for it.
+- [x] #6 backlog-py board shows APL-30 with its full description and every acceptance criterion.
 
 <!-- AC:END -->
 
@@ -120,11 +120,35 @@ is complete or abandoned.
 
 <!-- SECTION:IMPLEMENTATION_NOTES:BEGIN -->
 
+### Implementation (2026-12-31)
+
+- Authored `skills/research-router/` via Skillet: `spec.md` (7 behaviors, 4 constraints), rendered `SKILL.md` (136 lines, `spec_hash: a259a09ba706`) with `metadata.version: "1.0.0"` and `supersedes: "prompts/research/research/SKILL.md"`, plus three linked references: `references/routing-model.md`, `references/evidence-and-reporting.md`, and `references/agent-discipline.md`.
+- Added one `skills/README.md` row for `research-router`.
+- Retired `prompts/research/research/` (deleted `SKILL.md`, `spec.md`, and `references/sources.md`). Its useful behaviors were migrated into the router: narrow/comparative/broad scope classification, confidence (`verified`/`single-source`/`reasoned`) and source-authority (`primary`/`secondary`/`tertiary`) labels, primary-source-first, executable verification recipes, version/date pinning, gap reporting with attributed ranges, and lead-with-answer/comparative-table reporting.
+- Kept `skills/research/` as the delegated deep research-swarm engine without renaming or rewriting it. Did not modify `review-best-practices` or any Matt Pocock skill. `adhd` is only offered when the user explicitly opts in or confirms; the router never claims a user-invoked-only skill was called and notes the OpenCode `research` name shadow.
+- Verification: `npx -y @sentry/skillet@latest validate skills/research-router --json` returned `"ok": true`; `python3 scripts/check_skillet_freshness.py skills/research-router` exited 0; `alint check` reported all 3 rules passed; `alint test alint-tests --allow-spawn` passed 3/3; pre-commit hooks passed on the changed files.
+
+### review-best-practices record (2026-12-31)
+
+**Requirement:** One research entry point that frames and confirms the brief using grilling and interaction-questioning, routes to existing skills or an orchestrated pipeline, and applies the same discipline to research agents without duplicating detailed workflows.
+
+**Sources consulted:** local library skills (`skills/research`, `skills/review-best-practices`, `skills/interaction-questioning`); installed companion skills (`grilling`, `adhd`, `diagnosing-bugs`, `prototype`); and external skill-routing/orchestration conventions (hierarchical skill routers where the parent owns routing and gate policy while sub-skills own execution; active-vs-passive dispatch; one-level-deep reference files).
+
+**Options and rejection record:**
+
+- **Chosen — small router skill delegating to child skills and one-level references.** Clears the requirement: owns framing, context sufficiency, routing, and execution discipline; keeps detailed routing/evidence/agent protocols in references loaded on demand; reuses existing skills instead of duplicating them.
+- **Rejected — fold routing into `skills/research/`.** APL-31 retains `research` as the deep-swarm engine; merging would bloat its contract and, in OpenCode, the bare `research` name is shadowed by the Matt Pocock symlink.
+- **Rejected — monolithic skill holding every research pattern.** Duplicates child workflows, violates the router's delegation constraint, and makes the skill exceed the small-entry-point boundary.
+- **Rejected — keep improving the old `prompts/research/research/SKILL.md` as the entry point.** APL-31 settled that it is superseded and retired; it lacks routing, grilling/interaction-questioning, and agent interrogation.
+- **Rejected — tool/CLI-based manifest router (`skill-router`-style).** This library is distributed as prose agent skills with no integrated runtime dispatcher or manifest dependency; adding one would require infrastructure the library does not ship.
+
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
+
+Authored the `research-router` entry-point skill with a validated Skillet spec, rendered SKILL.md (spec_hash pinned, supersedes the old generic research prompt), and three on-demand references for routing, evidence/reporting, and research-agent discipline. Retired `prompts/research/research/` after migrating its useful behaviors, kept `skills/research` as the delegated deep-swarm engine untouched, added the README row, and passed Skillet validate, freshness, alint, and pre-commit gates.
 
 <!-- SECTION:FINAL_SUMMARY:END -->
 

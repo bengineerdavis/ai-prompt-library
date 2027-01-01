@@ -1,0 +1,40 @@
+skills/README.md
+  s_b1705fb8c46288::t_0feac26d20e345 100
+skills/research-router/references/routing-model.md
+  s_b1705fb8c46288::t_f30ca9652e3063 1-43
+skills/research-router/spec.md
+  s_b1705fb8c46288::t_411dbe7a2e4abf 5-148
+  s_342f5fd21cf5d1::t_77c1467d9fbea8 1,150
+skills/research-router/references/agent-discipline.md
+  s_b1705fb8c46288::t_dd0e7fb961c889 1-39
+skills/research-router/references/evidence-and-reporting.md
+  s_b1705fb8c46288::t_41d85f8cb4aad1 1-71
+skills/research-router/SKILL.md
+  s_b1705fb8c46288::t_4188f4f741e35f 1-136
+"backlog/tasks/apl-30 - Author-a-research-workflow-router-for-research-requests.md"
+  s_b1705fb8c46288::t_32e8643283dd13 4,6,8,110-115,123-144,151-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3c87fc9bc4533a4a1abffd195266f3371d753d78",
+  "prompts": {},
+  "sessions": {
+    "s_342f5fd21cf5d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e4e889261ffe462WBmdcQd2Bz7",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_b1705fb8c46288": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86d17045ffe1HLPEq3DR0VSi1",
+        "model": "~deepseek/deepseek-flash-latest"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
